@@ -1,0 +1,74 @@
+{
+  "pageDimensions": [
+    2336,
+    1704
+  ],
+  "bubbleDimensions": [
+    26,
+    24
+  ],
+  "preProcessors": [],
+  "customLabels": {
+    "HallTicketNo": [
+      "htno1..7"
+    ]
+  },
+  "outputColumns": [
+    "HallTicketNo",
+    "q1..100"
+  ],
+  "fieldBlocks": {
+    "HallTicket": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        289,
+        305
+      ],
+      "fieldLabels": [
+        "htno1..7"
+      ],
+      "bubbleDimensions": [
+        26,
+        24
+      ],
+      "labelsGap": 33.6,
+      "bubblesGap": 33.3
+    },
+    "MCQ_Q1_30": {
+      "fieldType": "QTYPE_MCQ5",
+      "origin": [
+        978,
+        337
+      ],
+      "fieldLabels": [
+        "q1..30"
+      ],
+      "labelsGap": 33.4,
+      "bubblesGap": 33.4
+    },
+    "MCQ_Q31_65": {
+      "fieldType": "QTYPE_MCQ5",
+      "origin": [
+        1244,
+        336
+      ],
+      "fieldLabels": [
+        "q31..65"
+      ],
+      "labelsGap": 33.4,
+      "bubblesGap": 33.4
+    },
+    "MCQ_Q66_100": {
+      "fieldType": "QTYPE_MCQ5",
+      "origin": [
+        1511,
+        335
+      ],
+      "fieldLabels": [
+        "q66..100"
+      ],
+      "labelsGap": 33.4,
+      "bubblesGap": 33.4
+    }
+  }
+}

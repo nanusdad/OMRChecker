@@ -1,0 +1,15 @@
+{
+  "dimensions": {
+    "display_height": 1704,
+    "display_width": 2336,
+    "processing_height": 1704,
+    "processing_width": 2336
+  },
+  "outputs": {
+    "show_image_level": 0,
+    "save_image_level": 0
+  },
+  "alignment_params": {
+    "auto_align": true
+  }
+}
