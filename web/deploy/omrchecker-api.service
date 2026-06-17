@@ -1,0 +1,25 @@
+# OMRChecker Web — FastAPI service (gunicorn + uvicorn workers)
+# Install: copy to /etc/systemd/system/omrchecker-api.service, then
+#   sudo systemctl daemon-reload && sudo systemctl enable --now omrchecker-api
+# Adjust User/paths/worker count to your server.
+[Unit]
+Description=OMRChecker Web API
+After=network.target mongod.service redis-server.service
+Wants=mongod.service redis-server.service
+
+[Service]
+Type=simple
+User=omrchecker
+Group=omrchecker
+# pydantic reads backend/.env relative to this working directory
+WorkingDirectory=/opt/OMRChecker/web/backend
+ExecStart=/opt/OMRChecker/web/backend/.venv/bin/gunicorn app.main:app \
+    --worker-class uvicorn.workers.UvicornWorker \
+    --workers 4 \
+    --bind 127.0.0.1:8000 \
+    --timeout 120
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

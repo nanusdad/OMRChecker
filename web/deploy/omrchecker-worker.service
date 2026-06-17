@@ -1,0 +1,22 @@
+# OMRChecker Web — Celery worker (runs OMRChecker on queued batches)
+# Install: copy to /etc/systemd/system/omrchecker-worker.service, then
+#   sudo systemctl daemon-reload && sudo systemctl enable --now omrchecker-worker
+[Unit]
+Description=OMRChecker Web Celery worker
+After=network.target redis-server.service mongod.service
+Wants=redis-server.service mongod.service
+
+[Service]
+Type=simple
+User=omrchecker
+Group=omrchecker
+WorkingDirectory=/opt/OMRChecker/web/backend
+# --concurrency = number of batches processed in parallel; tune to CPU cores.
+ExecStart=/opt/OMRChecker/web/backend/.venv/bin/celery -A app.celery_app worker \
+    --loglevel=info \
+    --concurrency=2
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

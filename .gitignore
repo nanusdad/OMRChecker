@@ -12,3 +12,9 @@ outputs/*
 **/__pycache__
 venv/
 OMRChecker.wiki/
+
+# Redis snapshot (runtime artifact)
+dump.rdb
+
+# Web app runtime storage (uploaded images + generated CSVs)
+web/storage/
